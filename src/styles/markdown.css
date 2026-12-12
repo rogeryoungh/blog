@@ -1,10 +1,8 @@
 .article {
-	font-size: clamp(1rem, 1.4vw, 1.1rem);
 	line-height: 1.95;
 }
 
 html[lang='en'] .article {
-	font-size: clamp(1.05rem, 1.5vw, 1.15rem);
 	line-height: 1.8;
 }
 
@@ -35,12 +33,6 @@ html[lang='en'] .article {
 	margin: 2em 0 0.75em;
 	text-wrap: balance;
 }
-
-.article h1 { font-size: 1.95em; }
-.article h2 { font-size: 1.55em; }
-.article h3 { font-size: 1.3em; }
-.article h4 { font-size: 1.12em; }
-.article h5, .article h6 { font-size: 1em; }
 
 .article :is(h1, h2, h3, h4) + p {
 	margin-top: 0;
