@@ -23,9 +23,10 @@
     "typescript": "^6.0.3"
   },
   "devDependencies": {
-    "@unocss/reset": "^66.7.2",
+    "@tailwindcss/vite": "^4.3.5",
+    "normalize.css": "^8.0.1",
     "remark-math": "^6.0.0",
     "sharp": "^0.35.1",
-    "unocss": "^66.7.2"
+    "tailwindcss": "^4.3.5"
   }
 }

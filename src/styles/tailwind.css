@@ -1,0 +1,14 @@
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+/* Keep native heading and list styles for rendered Markdown. */
+@import "normalize.css" layer(base);
+@import "tailwindcss/utilities.css" layer(utilities) source(none);
+
+@source "../**/*.astro";
+@source "../**/*.mdx";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+	--font-serif: var(--font-noto-serif-sc), Noto Serif CJK SC, Source Han Serif CN, 思源宋体 CN, Noto Serif SC, Simsun, serif;
+}

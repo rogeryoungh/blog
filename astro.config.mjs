@@ -3,7 +3,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { defineConfig, fontProviders } from 'astro/config';
 import { unified } from '@astrojs/markdown-remark';
 import mdx from '@astrojs/mdx';
-import unocss from 'unocss/astro'
+import tailwindcss from '@tailwindcss/vite';
 
 import sitemap from '@astrojs/sitemap';
 import rehypeKatex from 'rehype-katex';
@@ -99,7 +99,10 @@ export default defineConfig({
 		},
 	},
 	redirects,
-	integrations: [mdx(), sitemap(), unocss()],
+	integrations: [mdx(), sitemap()],
+	vite: {
+		plugins: [tailwindcss()],
+	},
 	markdown: {
 		processor: unified({
 			rehypePlugins: [rehypeKatex, rehypeScrollTables],

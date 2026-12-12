@@ -1,5 +1,6 @@
 ---
 import HeaderLink from './HeaderLink.astro';
+import Icon from './Icon.astro';
 import { SITE_TITLE } from '../consts';
 import { getLocale, getLocalePath, localeMeta, locales, ui, type Locale } from '../i18n';
 
@@ -14,16 +15,16 @@ const otherLocale = locales.find((item) => item !== locale)!;
 const switchUrl = Astro.props.alternateUrls?.find((item) => item.locale === localeMeta[otherLocale].htmlLang)?.href;
 ---
 
-<header class="shadow print:hidden">
+<header class="shadow-sm print:hidden">
 	<nav class="max-w-6xl mx-auto">
 		<div class="flex items-center justify-between ">
 			<div class="pl-2 flex items-center space-x-4">
 				<img
 					src="https://files.rogery.dev/me/icon-128.png"
 					alt="Roger's avatar"
-					class="w-12 h-12 rounded-full border-solid border-2 border-stone-300 transition transition-duration-500 hover:transform-rotate-720"
+					class="size-12 rounded-full border-2 border-solid border-stone-300 transition-transform duration-500 hover:rotate-720"
 				/>
-				<a class="decoration-none font-bold" href={getLocalePath(locale)}>{SITE_TITLE}</a>
+				<a class="no-underline font-bold" href={getLocalePath(locale)}>{SITE_TITLE}</a>
 			</div>
 			<nav class="hidden sm:block">
 				<ul>
@@ -32,22 +33,24 @@ const switchUrl = Astro.props.alternateUrls?.find((item) => item.locale === loca
 					<HeaderLink href={getLocalePath(locale, 'about')}>{t.about}</HeaderLink>
 					{switchUrl && <HeaderLink href={switchUrl}>{localeMeta[otherLocale].label}</HeaderLink>}
 					<button class="theme-toggle" type="button" aria-label="Toggle dark mode">
-						<span class="theme-toggle-icon i-ph-moon"></span>
+						<Icon name="moon" class="dark:hidden" />
+						<Icon name="sun" class="hidden dark:inline" />
 					</button>
 				</ul>
 			</nav>
 			<details class="relative sm:hidden">
-				<summary class="p-4 text-6 justify-center inline-flex items-center cursor-pointer list-none" aria-label="Menu">
-					<span class="i-ph-list"></span>
+				<summary class="p-4 text-2xl/normal justify-center inline-flex items-center cursor-pointer list-none" aria-label="Menu">
+					<Icon name="list" />
 				</summary>
-				<nav class="absolute right-0 top-full z-10 min-w-36 shadow mobile-menu">
+				<nav class="absolute right-0 top-full z-10 min-w-36 shadow-sm mobile-menu">
 					<ul class="flex flex-col">
 						<HeaderLink href={getLocalePath(locale)}>{t.home}</HeaderLink>
 						<HeaderLink href={getLocalePath(locale, 'post')}>{t.articles}</HeaderLink>
 						<HeaderLink href={getLocalePath(locale, 'about')}>{t.about}</HeaderLink>
 						{switchUrl && <HeaderLink href={switchUrl}>{localeMeta[otherLocale].label}</HeaderLink>}
 						<button class="theme-toggle mobile-theme-toggle" type="button" aria-label="Toggle dark mode">
-							<span class="theme-toggle-icon i-ph-moon"></span>
+							<Icon name="moon" class="dark:hidden" />
+							<Icon name="sun" class="hidden dark:inline" />
 						</button>
 					</ul>
 				</nav>
@@ -77,9 +80,6 @@ const switchUrl = Astro.props.alternateUrls?.find((item) => item.locale === loca
 			}
 			buttons.forEach((button) => {
 				button.setAttribute('aria-pressed', String(theme === 'dark'));
-				const icon = button.querySelector('.theme-toggle-icon');
-				icon?.classList.toggle('i-ph-sun', theme === 'dark');
-				icon?.classList.toggle('i-ph-moon', theme !== 'dark');
 			});
 			updateGiscusTheme(theme);
 		};
@@ -126,9 +126,6 @@ const switchUrl = Astro.props.alternateUrls?.find((item) => item.locale === loca
 		color: inherit;
 		cursor: pointer;
 		vertical-align: top;
-	}
-
-	.theme-toggle-icon {
 		font-size: 1.25rem;
 	}
 
