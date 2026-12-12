@@ -1,41 +1,35 @@
 ---
-import { defaultLocale, type Locale } from "../i18n";
+import { localeMeta, type Locale } from '../i18n';
 
 interface Props {
-  locale?: Locale;
+	locale: Locale;
 }
 
-const { locale = defaultLocale } = Astro.props;
-const giscusLang = locale === "zh" ? "zh-CN" : "en";
+const { locale } = Astro.props;
 ---
 
-<section class="mx-auto mt-12" data-giscus-lang={giscusLang}>
-  <script is:inline>
-    (() => {
-      const container = document.currentScript.parentElement;
-      const script = document.createElement('script');
-      script.src = 'https://giscus.app/client.js';
-      script.dataset.repo = 'rogeryoungh/blog';
-      script.dataset.repoId = 'MDEwOlJlcG9zaXRvcnkzODQyNDIyNTQ=';
-      script.dataset.category = 'Giscus';
-      script.dataset.categoryId = 'DIC_kwDOFucSTs4CTTLS';
-      script.dataset.mapping = 'pathname';
-      script.dataset.strict = '0';
-      script.dataset.reactionsEnabled = '1';
-      script.dataset.emitMetadata = '0';
-      script.dataset.inputPosition = 'bottom';
-      script.dataset.theme = document.documentElement.classList.contains('dark') ? 'dark' : 'light';
-      script.dataset.lang = container.dataset.giscusLang;
-      script.dataset.loading = 'lazy';
-      script.crossOrigin = 'anonymous';
-      script.async = true;
-      container.append(script);
-    })();
-  </script>
-</section>
+<template id="comments">
+	<giscus-widget
+		class="block mt-12"
+		repo="rogeryoungh/blog"
+		repoid="MDEwOlJlcG9zaXRvcnkzODQyNDIyNTQ="
+		category="Giscus"
+		categoryid="DIC_kwDOFucSTs4CTTLS"
+		mapping="pathname"
+		lang={localeMeta[locale].htmlLang}
+		loading="lazy"
+	></giscus-widget>
+</template>
 
-<style>
-  section :global(.giscus-frame) {
-    max-width: 100%;
-  }
-</style>
+<script>
+	import 'giscus';
+
+	// Giscus reads location.pathname on mount. Wait for the router to update history.
+	document.addEventListener('astro:page-load', () => {
+		const template = document.querySelector<HTMLTemplateElement>('template#comments');
+		if (!template) return;
+		const widget = template.content.querySelector('giscus-widget')!;
+		widget.setAttribute('theme', document.documentElement.classList.contains('dark') ? 'dark' : 'light');
+		template.replaceWith(widget);
+	});
+</script>
