@@ -55,6 +55,11 @@ const t = ui[locale];
 		min-height: 2.75rem;
 		padding-inline: 0.5rem;
 		margin-inline: -0.5rem;
+		transition: color 150ms;
+	}
+
+	a:is(:hover, :focus-visible, :active) {
+		color: var(--link);
 	}
 
 	a :global(svg) {

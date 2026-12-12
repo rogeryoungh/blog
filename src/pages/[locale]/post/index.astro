@@ -33,7 +33,7 @@ const byYear = Map.groupBy(posts, (post) => post.data.pubDate.getFullYear());
 			<ul>
 				{entries.map((post) => (
 					<li>
-						<a href={getLocalizedPostPath(locale, post)}>
+						<a class="surface-link" href={getLocalizedPostPath(locale, post)}>
 							<span>{post.data.title}</span>
 							<FormattedDate date={post.data.pubDate} format="MM-DD" />
 						</a>

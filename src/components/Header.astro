@@ -110,9 +110,9 @@ const switchUrl = alternateUrls?.find((item) => item.locale === other.htmlLang)?
 		transition: color 150ms;
 	}
 
-	header :global(a:not([aria-current]):is(:hover, :focus-visible, :active)),
+	header :global(a:is(:hover, :focus-visible, :active)),
 	button:is(:hover, :focus-visible, :active) {
-		color: color-mix(in srgb, var(--text), var(--link));
+		color: var(--link);
 	}
 
 	.name {

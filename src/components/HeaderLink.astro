@@ -17,7 +17,9 @@ const current = path === href ? 'page' : path.startsWith(href) && href.endsWith(
 	}
 
 	a[aria-current] {
-		color: var(--link);
+		color: var(--text);
+		text-decoration: underline 1px;
+		text-underline-offset: 0.35em;
+		text-decoration-skip-ink: none;
 	}
-
 </style>
