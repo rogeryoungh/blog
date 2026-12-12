@@ -170,9 +170,27 @@ html[lang='en'] .article {
 }
 
 .article pre {
+	border-block: 1px solid var(--border);
+	padding-block: 0.875em;
 	font-size: 0.87rem;
 	line-height: 1.75;
 	tab-size: 4;
+}
+
+.article pre.astro-code {
+	counter-reset: line;
+}
+
+.article pre.astro-code .line::before {
+	counter-increment: line;
+	content: counter(line);
+	display: inline-block;
+	width: 3ch;
+	margin-inline-end: 2ch;
+	text-align: right;
+	font-size: 0.875em;
+	color: color-mix(in srgb, var(--muted) 75%, var(--bg));
+	user-select: none;
 }
 
 .article pre.astro-code,
