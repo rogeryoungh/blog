@@ -85,6 +85,7 @@ const notoSerif = {
 	name: 'Noto Serif SC',
 	cssVariable: '--font-noto-serif-sc',
 	provider: fontProviders.google(),
+	fallbacks: [], // The shared --serif stack supplies the system fonts.
 	weights: ['200 900'],
 	styles: ['normal'],
 	subsets: ['latin', 'chinese-simplified'],

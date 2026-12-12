@@ -68,7 +68,6 @@ const switchUrl = alternateUrls?.find((item) => item.locale === other.htmlLang)?
 			try {
 				localStorage.setItem('theme', theme);
 			} catch {}
-			document.querySelector('giscus-widget')?.setAttribute('theme', theme);
 		}
 
 		function bindHeader() {

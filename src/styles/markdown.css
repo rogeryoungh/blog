@@ -122,7 +122,7 @@ html[lang='en'] .article {
 }
 
 .article :is(code, pre, kbd) {
-	font-family: 'Maple Mono', var(--mono);
+	font-family: var(--code);
 }
 
 .article :not(pre) > code, .article kbd {

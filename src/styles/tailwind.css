@@ -10,5 +10,5 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme inline {
-	--font-serif: var(--font-noto-serif-sc), Noto Serif CJK SC, Source Han Serif CN, 思源宋体 CN, Noto Serif SC, Simsun, serif;
+	--font-serif: var(--serif);
 }

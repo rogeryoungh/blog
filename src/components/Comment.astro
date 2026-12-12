@@ -24,12 +24,38 @@ const { locale } = Astro.props;
 <script>
 	import 'giscus';
 
+	const theme = new URL('/giscus.css', location.origin);
+	const preview = theme.protocol === 'http:';
+
 	// Giscus reads location.pathname on mount. Wait for the router to update history.
 	document.addEventListener('astro:page-load', () => {
 		const template = document.querySelector<HTMLTemplateElement>('template#comments');
 		if (!template) return;
 		const widget = template.content.querySelector('giscus-widget')!;
-		widget.setAttribute('theme', document.documentElement.classList.contains('dark') ? 'dark' : 'light');
+		widget.setAttribute('theme', preview ? 'preferred_color_scheme' : theme.href);
 		template.replaceWith(widget);
 	});
+
+	// A public iframe cannot fetch localhost. Its first resize signals that it can
+	// receive the preview stylesheet via postMessage instead of the iframe URL.
+	if (preview) {
+		const styles = fetch(theme).then(async response => {
+			const css = (await response.text()).replaceAll('url("/', `url("${import.meta.env.SITE}`);
+			return `data:text/css;charset=utf-8,${encodeURIComponent(css)}`;
+		});
+		window.addEventListener('message', async ({ origin, source, data }) => {
+			if (origin !== 'https://giscus.app' || !data?.giscus?.resizeHeight) return;
+			const widget = document.querySelector('giscus-widget');
+			if (widget?.iframeRef?.contentWindow === source && widget.theme === 'preferred_color_scheme') {
+				widget.setAttribute('theme', await styles);
+			}
+		});
+	}
 </script>
+
+<style>
+	/* The iframe's prefers-color-scheme follows its embedding element. */
+	giscus-widget, giscus-widget::part(iframe) {
+		color-scheme: inherit;
+	}
+</style>

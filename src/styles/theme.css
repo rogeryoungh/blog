@@ -1,0 +1,28 @@
+@import './webfonts.css';
+
+:root {
+	--bg: light-dark(#fcfcfb, #191a18);
+	--text: light-dark(#222220, #edece5);
+	--muted: light-dark(#565653, #adada5);
+	--link: light-dark(#a80000, #ff8a8a);
+	--border: light-dark(#dcdcd9, #3d3e39);
+	--surface-hover: light-dark(#ededea, #30302e);
+	--serif: var(--font-noto-serif-sc), Noto Serif CJK SC, Source Han Serif CN, 思源宋体 CN, Noto Serif SC, Simsun, serif;
+	--mono: 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
+	--code: 'Maple Mono', var(--mono);
+}
+
+[lang]:lang(zh) {
+	font-synthesis-style: none;
+	font-feature-settings: 'chws';
+}
+
+[lang]:lang(en) {
+	font-feature-settings: 'palt';
+	font-kerning: normal;
+}
+
+::selection {
+	background: var(--text);
+	color: var(--bg);
+}
