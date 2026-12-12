@@ -114,8 +114,7 @@ const switchUrl = alternateUrls?.find((item) => item.locale === other.htmlLang)?
 		transition: color 150ms;
 	}
 
-	header :global(a:is(:hover, :focus-visible, :active)),
-	button:is(:hover, :focus-visible, :active) {
+	:is(.name, .tools a, button):is(:hover, :focus-visible, :active) {
 		color: var(--link);
 	}
 
@@ -164,7 +163,7 @@ const switchUrl = alternateUrls?.find((item) => item.locale === other.htmlLang)?
 		margin-right: calc(-0.3rem - var(--hit-padding));
 	}
 
-	button[aria-pressed="true"] {
+	button[aria-pressed="true"] :global(svg) {
 		transform: rotate(180deg);
 	}
 
@@ -189,9 +188,19 @@ const switchUrl = alternateUrls?.find((item) => item.locale === other.htmlLang)?
 			flex-direction: column;
 			align-items: stretch;
 			gap: 0;
-			padding: 0.5rem 1.25rem;
+			text-align: center;
 			background: var(--bg);
 			border: 1px solid var(--border);
+		}
+
+		.pages :global(a) {
+			margin-inline: 0;
+			padding-inline: 1.25rem;
+			transition: background-color 150ms;
+		}
+
+		.pages :global(a:is(:hover, :focus-visible, :active)) {
+			background-color: var(--surface-hover);
 		}
 	}
 
@@ -211,7 +220,7 @@ const switchUrl = alternateUrls?.find((item) => item.locale === other.htmlLang)?
 	}
 
 	@container (width < 16rem) {
-		.pages {
+		.pages, .tools {
 			display: contents;
 		}
 
@@ -219,9 +228,15 @@ const switchUrl = alternateUrls?.find((item) => item.locale === other.htmlLang)?
 			display: none;
 		}
 
-		.tools {
-			justify-content: space-between;
-			border-top: 1px solid var(--border);
+		.tools :is(a, button) {
+			margin-inline: 0;
+			padding-inline: 1.25rem;
+			transition: background-color 150ms;
+		}
+
+		.tools :is(a, button):is(:hover, :focus-visible, :active) {
+			color: inherit;
+			background-color: var(--surface-hover);
 		}
 	}
 

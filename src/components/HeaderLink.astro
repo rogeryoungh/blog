@@ -16,10 +16,16 @@ const current = path === href ? 'page' : path.startsWith(href) && href.endsWith(
 		white-space: nowrap;
 	}
 
-	a[aria-current] {
-		color: var(--text);
-		text-decoration: underline 1px;
-		text-underline-offset: 0.35em;
-		text-decoration-skip-ink: none;
+	@container (width >= 26.5rem) {
+		a[aria-current] {
+			color: var(--text);
+			text-decoration: underline 1px;
+			text-underline-offset: 0.35em;
+			text-decoration-skip-ink: none;
+		}
+
+		a:is(:hover, :focus-visible, :active) {
+			color: var(--link);
+		}
 	}
 </style>
