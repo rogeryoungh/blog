@@ -1,6 +1,7 @@
 ---
 import { type CollectionEntry, getCollection, render } from 'astro:content';
 import PostLayout from '../../../layouts/PostLayout.astro';
+import 'katex/dist/katex.min.css';
 import { findPostTranslation, getLocalizedPostPath, getPostInfo, localeMeta, locales } from '../../../i18n';
 
 export async function getStaticPaths() {

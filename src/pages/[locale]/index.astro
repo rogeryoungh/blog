@@ -1,5 +1,6 @@
 ---
-import Layout from '../../layouts/MarkdownLayout.astro';
+import Layout from '../../layouts/BaseLayout.astro';
+import Icon from '../../components/Icon.astro';
 import { getLocale, getLocalePath, localeMeta, locales, ui } from '../../i18n';
 
 export function getStaticPaths() {
@@ -19,11 +20,46 @@ const t = ui[locale];
 		href: getLocalePath(item),
 	}))}
 >
-	<h1>Hi,</h1>
-	<p>{t.homeIntro}</p>
-	<p>🚧 {t.homeNotice}</p>
-	<ul>
-		<li><a href={getLocalePath(locale, 'post')}>{t.myArticles}</a>.</li>
-		<li><a href={getLocalePath(locale, 'about')}>{t.aboutMe}</a>.</li>
-	</ul>
+	<section>
+		<h1 class="page-heading" lang="en">Hi,</h1>
+		<p>{t.homeIntro}</p>
+		<div class="links">
+			<a href="https://github.com/rogeryoungh">GitHub<Icon name="arrow-up-right" /></a>
+			<a href="https://t.me/rogeryoungh">Telegram<Icon name="arrow-up-right" /></a>
+			<a href={`/${locale}/rss.xml`}>RSS<Icon name="arrow-up-right" /></a>
+		</div>
+	</section>
 </Layout>
+
+<style>
+	section {
+		padding-block: clamp(4rem, 17svh, 12rem) 3rem;
+	}
+
+	p {
+		margin-block: 1.25rem 1rem;
+		font-size: clamp(1rem, 1.8vw, 1.15rem);
+		line-height: 1.9;
+		text-wrap: balance;
+	}
+
+	.links {
+		display: flex;
+		gap: clamp(1.2rem, 4vw, 2rem);
+		font-size: 1rem;
+		color: var(--muted);
+	}
+
+	a {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.25em;
+		min-height: 2.75rem;
+		padding-inline: 0.5rem;
+		margin-inline: -0.5rem;
+	}
+
+	a :global(svg) {
+		font-size: 0.78em;
+	}
+</style>

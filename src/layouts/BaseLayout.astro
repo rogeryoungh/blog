@@ -23,9 +23,9 @@ const { title, description, locale = getLocale(Astro.params.locale), alternateUr
 	<head>
 		<BaseHead title={title} description={description} alternateUrls={alternateUrls} />
 	</head>
-	<body class="flex flex-col font-serif leading-[normal]">
+	<body class="flex flex-col font-serif">
 		<Header locale={locale} alternateUrls={alternateUrls} />
-		<main class="flex-1 px-4">
+		<main class="frame flex-1">
 			<slot />
 		</main>
 		<Footer />

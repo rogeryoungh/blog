@@ -1,12 +1,9 @@
 ---
-import Layout from "../../../layouts/BaseLayout.astro";
-import { getCollection } from "astro:content";
-import FormattedDate from "../../../components/FormattedDate.astro";
-import { getLocale, getLocalePath, getLocalizedPostPath, getPostsByLocale, localeMeta, locales, ui } from "../../../i18n";
-
-import type { CollectionEntry } from "astro:content";
-
-type PostType = CollectionEntry<'post'>;
+import Layout from '../../../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+import FormattedDate from '../../../components/FormattedDate.astro';
+import PageHeading from '../../../components/PageHeading.astro';
+import { getLocale, getLocalePath, getLocalizedPostPath, getPostsByLocale, localeMeta, locales, ui } from '../../../i18n';
 
 export function getStaticPaths() {
 	return locales.map((locale) => ({ params: { locale } }));
@@ -14,24 +11,10 @@ export function getStaticPaths() {
 
 const locale = getLocale(Astro.params.locale);
 const t = ui[locale];
-const originalPosts = getPostsByLocale(await getCollection('post'), locale);
-const posts = originalPosts.sort(
-	(a: PostType, b: PostType) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
+const posts = getPostsByLocale(await getCollection('post'), locale).sort(
+	(a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime(),
 );
-
-function splitByYear(posts: PostType[]) {
-	const groupedPosts = new Map<number, PostType[]>();
-	posts.forEach((post) => {
-		const year = post.data.pubDate.getFullYear();
-		if (!groupedPosts.has(year)) {
-			groupedPosts.set(year, []);
-		}
-		groupedPosts.get(year)!.push(post);
-	});
-	return groupedPosts;
-}
-
-const splitedPosts = splitByYear(posts);
+const byYear = Map.groupBy(posts, (post) => post.data.pubDate.getFullYear());
 ---
 
 <Layout
@@ -42,42 +25,58 @@ const splitedPosts = splitByYear(posts);
 		href: getLocalePath(item, 'post'),
 	}))}
 >
-	<article class="my-20">
-		<div class="mx-auto max-w-3xl">
-			<div class="text-center my-20">
-				<h1>{t.archiveTitle}</h1>
-			</div>
-			{posts.length === 0 && <p class="text-center post-muted">{t.noArticles}</p>}
-			{
-				Array.from(splitedPosts).map(([year, posts]) => (
-					<>
-						<h3 class="text-2xl/normal my-6">
-							{year.toString()}
-							<sup class="post-muted text-base/normal">{posts.length}</sup>
-						</h3>
-						<ul class="pl-0">
-							{
-								posts.map((post) => (
-									<li class="post-item flex items-baseline justify-between gap-4 px-2 sm:px-8 py-3 transition">
-										<a href={getLocalizedPostPath(locale, post)} class="no-underline">{post.data.title}</a>
-										<span class="post-muted text-nowrap tabular-nums"><FormattedDate date={post.data.pubDate} format='MM-DD' /></span>
-									</li>
-								))
-							}
-						</ul>
-					</>
-				))
-			}
-		</div>
-	</article>
+	<PageHeading title={t.archiveTitle} />
+	{!posts.length && <p>{t.noArticles}</p>}
+	{Array.from(byYear, ([year, entries]) => (
+		<section>
+			<h2>{year}<sup>{entries.length}</sup></h2>
+			<ul>
+				{entries.map((post) => (
+					<li>
+						<a href={getLocalizedPostPath(locale, post)}>
+							<span>{post.data.title}</span>
+							<FormattedDate date={post.data.pubDate} format="MM-DD" />
+						</a>
+					</li>
+				))}
+			</ul>
+		</section>
+	))}
 </Layout>
 
 <style>
-	.post-muted {
-		color: var(--muted);
+	section + section {
+		margin-top: 2.6rem;
 	}
 
-	.post-item:hover {
-		background: var(--surface-hover);
+	h2 {
+		margin-bottom: 0.75rem;
+		font-size: 1.55rem;
+		font-weight: 650;
+		line-height: 1.3;
+		letter-spacing: -0.025em;
+	}
+
+	sup {
+		font: 0.75rem var(--mono);
+		margin-left: 0.45rem;
+		top: -0.85em;
+		color: var(--link);
+	}
+
+	a {
+		display: flex;
+		align-items: baseline;
+		justify-content: space-between;
+		gap: 1.25rem;
+		padding: 0.65rem 0.85rem;
+		font-size: clamp(1rem, 1.8vw, 1.15rem);
+		line-height: 1.65;
+	}
+
+	a :global(time) {
+		color: var(--muted);
+		font: 0.84rem var(--mono);
+		white-space: nowrap;
 	}
 </style>

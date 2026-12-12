@@ -206,6 +206,9 @@ importers:
       astro:
         specifier: ^7.5.1
         version: 7.5.1(@astrojs/markdown-remark@7.4.0)(@types/node@24.13.2)(jiti@2.7.0)(yaml@2.9.0)
+      katex:
+        specifier: 0.16.47
+        version: 0.16.47
       moment:
         specifier: ^2.31.0
         version: 2.31.0

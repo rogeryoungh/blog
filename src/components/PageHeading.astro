@@ -1,0 +1,33 @@
+---
+import FormattedDate from './FormattedDate.astro';
+
+interface Props {
+	title: string;
+	pubDate?: Date;
+}
+
+const { title, pubDate } = Astro.props;
+---
+
+<header>
+	<h1 class="page-heading">{title}</h1>
+	{pubDate && <FormattedDate date={pubDate} format="YYYY.MM.DD" />}
+</header>
+
+<style>
+	header {
+		text-align: center;
+		margin-block: clamp(3rem, 7vw, 5rem) clamp(3rem, 6vw, 4.5rem);
+	}
+
+	h1 {
+		text-wrap: balance;
+	}
+
+	header :global(time) {
+		display: block;
+		margin-top: 0.85rem;
+		color: var(--muted);
+		font: 0.85rem var(--mono);
+	}
+</style>

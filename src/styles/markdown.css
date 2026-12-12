@@ -1,208 +1,202 @@
 .article {
-  line-height: 1.75;
+	font-size: clamp(1rem, 1.4vw, 1.1rem);
+	line-height: 1.95;
 }
 
 html[lang='en'] .article {
-  line-height: 1.65;
+	font-size: clamp(1.05rem, 1.5vw, 1.15rem);
+	line-height: 1.8;
 }
 
-.article p {
-  margin: 1.5rem 0;
-  font-size: 1rem;
+.article :where(p, ul, ol, blockquote, pre, .scroll-wrapper, .katex-display) {
+	margin-block: 1.4em;
 }
 
-html[lang^='zh'] .article p {
-  text-align: justify;
+.article :is(em, i, cite, dfn):lang(zh) {
+	font-style: normal;
+	font-weight: 650;
 }
 
-.article a,
-.article a:visited {
-  overflow-wrap: anywhere;
-  color: var(--link);
-  text-decoration: none;
+.article a {
+	text-decoration: underline 1px var(--muted);
+	text-underline-offset: 0.2em;
+	transition: color 150ms, text-decoration-color 150ms;
 }
 
-.article a:hover {
-  text-decoration-line: underline;
-  text-underline-offset: 0.2em;
+.article a:is(:hover, :focus-visible, :active) {
+	color: var(--link);
+	text-decoration-color: var(--link);
 }
 
-.article h1,
-.article h2,
-.article h3,
-.article h4 {
-  font-weight: 700;
-  line-height: 1.4;
+.article :is(h1, h2, h3, h4, h5, h6) {
+	font-weight: 650;
+	line-height: 1.45;
+	letter-spacing: -0.025em;
+	margin: 2em 0 0.75em;
+	text-wrap: balance;
 }
 
-.article h1 {
-  margin: 2rem 0;
-  font-size: 2rem;
+.article h1 { font-size: 1.95em; }
+.article h2 { font-size: 1.55em; }
+.article h3 { font-size: 1.3em; }
+.article h4 { font-size: 1.12em; }
+.article h5, .article h6 { font-size: 1em; }
+
+.article :is(h1, h2, h3, h4) + p {
+	margin-top: 0;
 }
 
-.article h2 {
-  margin: 1.75rem 0;
-  font-size: 1.75rem;
+.article hr, .article .footnotes {
+	border: 0;
+	border-top: 1px solid var(--border);
+	margin: 3rem 0;
 }
 
-.article h3 {
-  margin: 1.5rem 0;
-  font-size: 1.5rem;
+.article .footnotes {
+	color: var(--muted);
+	font-size: 0.88em;
 }
 
-.article h4 {
-  margin: 1.5rem 0;
-  font-size: 1.25rem;
-}
-
-.article h5 {
-  margin: 1.5rem 0;
-  font-size: 1rem;
+.article :is(.katex-display, .scroll-wrapper, pre) {
+	overflow-x: auto;
+	overflow-wrap: normal;
 }
 
 .article .katex-display {
-  overflow-x: auto;
-  overflow-y: hidden;
+	padding-block: 0.35em;
+}
+
+.article .katex-display > .katex {
+	min-width: max-content;
+}
+
+/* KaTeX positions equation numbers absolutely, outside the measured formula width. */
+.article .katex-display .katex-html:has(> .tag) {
+	padding-inline: 2.5em;
+}
+
+.article :not(.katex-display) > .katex {
+	display: inline-block;
+	vertical-align: middle;
+	max-width: 100%;
+	overflow-x: auto;
+	padding-block: 0.15em;
+}
+
+/* KaTeX's -2px margin on .vlist-t2 excludes its spacer from layout, not scroll width. */
+.article :not(.katex-display) > .katex > .katex-html:has(.vlist-t2) {
+	padding-inline-end: 2px;
 }
 
 .article img {
-  display: block;
-  width: 100%;
-  max-width: 100%;
-  height: auto;
+	display: block;
+	margin: 2rem auto;
+	max-width: 100%;
+	height: auto;
 }
 
-.article ul {
-  padding-left: 2rem;
-  list-style-type: disc;
+.article ul, .article ol {
+	padding-left: 1.6em;
+	list-style: disc;
 }
 
 .article ol {
-  padding-left: 2rem;
-  list-style-type: decimal;
+	list-style: decimal;
 }
 
-.article input,
-.article button,
-.article textarea,
-.article select {
-  font-family: inherit;
+.article li::marker {
+	color: var(--muted);
+}
+
+.article li + li {
+	margin-top: 0.45em;
+}
+
+.article li :is(ul, ol, p) {
+	margin-block: 0.4em;
+}
+
+.article :is(input, button, textarea, select) {
+	font: inherit;
 }
 
 .article textarea {
-  width: 100%;
+	width: 100%;
 }
 
-.article code,
-.article pre,
-.article kbd {
-  font-family: Maple Mono, Jetbrains Mono;
+.article :is(code, pre, kbd) {
+	font-family: 'Maple Mono', var(--mono);
+}
+
+.article :not(pre) > code, .article kbd {
+	font-size: 0.87em;
+	padding: 0.13em 0.3em;
+}
+
+.article :not(pre, a) > code, .article kbd {
+	background: var(--surface);
 }
 
 .article table {
-  width: auto;
-  margin: 0 auto;
-  border-collapse: collapse;
-  counter-increment: caption;
+	margin: 0 auto;
+	border-collapse: collapse;
+	border-block: 1px solid var(--text);
+	counter-increment: caption;
+	font-size: 0.9em;
+	font-variant-numeric: tabular-nums;
 }
 
-.article table>thead {
-  border-color: var(--border);
-  border-style: solid;
-  border-width: 2.27px 0 1.8px;
+.article th, .article td {
+	padding: 0.5rem 1rem;
+	white-space: nowrap;
 }
 
-.article table>tbody {
-  border-color: var(--border);
-  border-style: none none solid;
-  border-bottom-width: 2.27px;
+.article th {
+	border-bottom: 1px solid var(--text);
 }
 
-.article th,
-.article td {
-  padding: 0.25rem 1rem;
+.article tbody tr + tr {
+	border-top: 1px solid var(--border);
 }
 
 .article caption {
-  text-align: left;
-  font-size: 0.923em;
-  padding: 0 0.25em 0.25em;
-  width: 100%;
-  margin-left: 0;
+	text-align: left;
+	font-size: 0.92em;
+	padding-bottom: 0.25em;
 }
 
 .article caption::before {
-  content: 'Table ' counter(caption) '. ';
-  font-weight: bold;
+	content: 'Table ' counter(caption) '. ';
+	font-weight: bold;
 }
 
 .article blockquote {
-  margin: 1.5rem 0;
-  padding: 0.25rem 1.25rem;
-  background-color: var(--blockquote-bg);
-  border-inline-start: 5px solid var(--border);
-}
-
-.article .scroll-wrapper {
-  max-width: 100%;
-  overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
-}
-
-.article .scroll-wrapper>table th,
-.article .scroll-wrapper>table td {
-  white-space: nowrap;
-}
-
-.article nav ol {
-  padding-left: 0;
-  list-style: none;
-  counter-reset: item;
-}
-
-.article nav li {
-  display: block;
-}
-
-.article nav li::before {
-  content: counters(item, '.') ' ';
-  counter-increment: item;
-  padding-right: 0.85rem;
-  font-weight: inherit;
-  color: var(--link-visited);
-}
-
-.article dl dd {
-  text-align: center;
+	margin-inline: 0;
+	padding-inline-start: 1.25em;
+	border-inline-start: 2px solid var(--border);
+	color: var(--muted);
 }
 
 .article pre {
-  margin: 1rem 0;
-  border: 2px solid var(--border);
-  padding: 1rem;
-  line-height: 1.6;
-}
-
-.article pre.astro-code {
-  background-color: var(--code-bg) !important;
+	padding: 1.2rem;
+	font-size: 0.87rem;
+	line-height: 1.75;
+	tab-size: 4;
+	background: var(--surface);
 }
 
 .article pre.astro-code,
 .article pre.astro-code span {
-  color: var(--shiki-light) !important;
-  font-style: var(--shiki-light-font-style) !important;
-  font-weight: var(--shiki-light-font-weight) !important;
-  text-decoration: var(--shiki-light-text-decoration) !important;
+	color: var(--shiki-light);
+	font-style: var(--shiki-light-font-style);
+	font-weight: var(--shiki-light-font-weight);
+	text-decoration: var(--shiki-light-text-decoration);
 }
 
 html.dark .article pre.astro-code,
 html.dark .article pre.astro-code span {
-  color: var(--shiki-dark) !important;
-  font-style: var(--shiki-dark-font-style) !important;
-  font-weight: var(--shiki-dark-font-weight) !important;
-  text-decoration: var(--shiki-dark-text-decoration) !important;
-}
-
-.article code {
-  font-size: 0.875rem;
+	color: var(--shiki-dark);
+	font-style: var(--shiki-dark-font-style);
+	font-weight: var(--shiki-dark-font-weight);
+	text-decoration: var(--shiki-dark-text-decoration);
 }

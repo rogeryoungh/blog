@@ -1,26 +1,19 @@
 ---
-import Icon from './Icon.astro';
+import { SITE_TITLE } from '../consts';
 ---
 
-<footer>
-	<div class="px-4 py-8" >
-		<p class="flex items-center text-xs/normal justify-center">
-			<span>© {new Date().getFullYear()} Roger Young</span>
-			<Icon name="lightning" class="mx-1" />
-			<span>Powered by{' '}
-				<a href="https://astro.build/">Astro</a>
-			</span>
-		</p>
-	</div>
+<footer class="frame">
+	<span>© {new Date().getFullYear()} {SITE_TITLE}</span>
+	<span>Powered by <a href="https://astro.build/">Astro</a></span>
 </footer>
 
 <style>
 	footer {
-		background: var(--surface-muted);
+		display: flex;
+		justify-content: space-between;
+		gap: 1rem;
+		padding: 2rem 0 2.75rem;
 		color: var(--muted);
-	}
-
-	footer a:hover {
-		color: var(--link);
+		font-size: clamp(0.75rem, 1.2vw, 0.85rem);
 	}
 </style>

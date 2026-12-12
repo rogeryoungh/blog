@@ -2,147 +2,127 @@
 import HeaderLink from './HeaderLink.astro';
 import Icon from './Icon.astro';
 import { SITE_TITLE } from '../consts';
-import { getLocale, getLocalePath, localeMeta, locales, ui, type Locale } from '../i18n';
+import { getLocalePath, localeMeta, locales, ui, type Locale } from '../i18n';
 
 interface Props {
-	locale?: Locale;
+	locale: Locale;
 	alternateUrls?: { locale: string; href: string }[];
 }
 
-const locale = getLocale(Astro.props.locale ?? Astro.params.locale);
+const { locale, alternateUrls } = Astro.props;
 const t = ui[locale];
 const otherLocale = locales.find((item) => item !== locale)!;
-const switchUrl = Astro.props.alternateUrls?.find((item) => item.locale === localeMeta[otherLocale].htmlLang)?.href;
+const other = localeMeta[otherLocale];
+const switchUrl = alternateUrls?.find((item) => item.locale === other.htmlLang)?.href;
 ---
 
-<header class="shadow-sm print:hidden">
-	<nav class="max-w-6xl mx-auto">
-		<div class="flex items-center justify-between ">
-			<div class="pl-2 flex items-center space-x-4">
-				<img
-					src="https://files.rogery.dev/me/icon-128.png"
-					alt="Roger's avatar"
-					class="size-12 rounded-full border-2 border-solid border-stone-300 transition-transform duration-500 hover:rotate-720"
-				/>
-				<a class="no-underline font-bold" href={getLocalePath(locale)}>{SITE_TITLE}</a>
-			</div>
-			<nav class="hidden sm:block">
-				<ul>
-					<HeaderLink href={getLocalePath(locale)}>{t.home}</HeaderLink>
-					<HeaderLink href={getLocalePath(locale, 'post')}>{t.articles}</HeaderLink>
-					<HeaderLink href={getLocalePath(locale, 'about')}>{t.about}</HeaderLink>
-					{switchUrl && <HeaderLink href={switchUrl}>{localeMeta[otherLocale].label}</HeaderLink>}
-					<button class="theme-toggle" type="button" aria-label={t.toggleTheme}>
-						<Icon name="moon" class="dark:hidden" />
-						<Icon name="sun" class="hidden dark:inline" />
-					</button>
-				</ul>
-			</nav>
-			<details class="mobile-nav relative sm:hidden">
-				<summary class="p-4 text-2xl/normal justify-center inline-flex items-center cursor-pointer list-none" aria-label="Menu">
-					<Icon name="list" />
-				</summary>
-				<nav class="absolute right-0 top-full z-10 min-w-36 shadow-sm mobile-menu">
-					<ul class="flex flex-col">
-						<HeaderLink href={getLocalePath(locale)}>{t.home}</HeaderLink>
-						<HeaderLink href={getLocalePath(locale, 'post')}>{t.articles}</HeaderLink>
-						<HeaderLink href={getLocalePath(locale, 'about')}>{t.about}</HeaderLink>
-						{switchUrl && <HeaderLink href={switchUrl}>{localeMeta[otherLocale].label}</HeaderLink>}
-						<button class="theme-toggle mobile-theme-toggle" type="button" aria-label={t.toggleTheme}>
-							<Icon name="moon" class="dark:hidden" />
-							<Icon name="sun" class="hidden dark:inline" />
-						</button>
-					</ul>
-				</nav>
-			</details>
-		</div>
+<header class="frame">
+	<a href={getLocalePath(locale)} class="name">{SITE_TITLE}</a>
+	<nav>
+		<HeaderLink href={getLocalePath(locale)}>{t.home}</HeaderLink>
+		<HeaderLink href={getLocalePath(locale, 'post')}>{t.articles}</HeaderLink>
+		<HeaderLink href={getLocalePath(locale, 'about')}>{t.about}</HeaderLink>
 	</nav>
+	<div class="tools">
+		{switchUrl && (
+			<a href={switchUrl} lang={other.htmlLang} hreflang={other.htmlLang} aria-label={other.label}>
+				{otherLocale === 'en' ? 'EN' : '中文'}
+			</a>
+		)}
+		<button class="theme-toggle" type="button" aria-label={t.toggleTheme}>
+			<Icon name="circle-half-fill" />
+		</button>
+	</div>
 </header>
 
 <script is:inline>
 	(() => {
-		const buttons = document.querySelectorAll('.theme-toggle');
-
-		const updateGiscusTheme = (theme) => {
-			const iframe = document.querySelector('iframe.giscus-frame');
-			iframe?.contentWindow?.postMessage(
+		const button = document.querySelector('.theme-toggle');
+		const root = document.documentElement;
+		button.setAttribute('aria-pressed', String(root.classList.contains('dark')));
+		button.addEventListener('click', () => {
+			const dark = root.classList.toggle('dark');
+			const theme = dark ? 'dark' : 'light';
+			button.setAttribute('aria-pressed', String(dark));
+			try {
+				localStorage.setItem('theme', theme);
+			} catch {}
+			document.querySelector('iframe.giscus-frame')?.contentWindow?.postMessage(
 				{ giscus: { setConfig: { theme } } },
 				'https://giscus.app',
 			);
-		};
-
-		const setTheme = (theme, persist = true) => {
-			document.documentElement.classList.toggle('dark', theme === 'dark');
-			if (persist) {
-				try {
-					localStorage.setItem('theme', theme);
-				} catch {}
-			}
-			buttons.forEach((button) => {
-				button.setAttribute('aria-pressed', String(theme === 'dark'));
-			});
-			updateGiscusTheme(theme);
-		};
-
-		const currentTheme = document.documentElement.classList.contains('dark') ? 'dark' : 'light';
-		let storedTheme;
-		try {
-			storedTheme = localStorage.getItem('theme');
-		} catch {}
-		setTheme(storedTheme ?? currentTheme, false);
-
-		buttons.forEach((button) => {
-			button.addEventListener('click', () => {
-				setTheme(document.documentElement.classList.contains('dark') ? 'light' : 'dark');
-			});
 		});
-		const menu = document.querySelector('details.mobile-nav');
-		if (menu) {
-			document.addEventListener('click', (event) => {
-				if (!menu.contains(event.target)) {
-					menu.open = false;
-				}
-			});
-			document.addEventListener('keydown', (event) => {
-				if (event.key === 'Escape') {
-					menu.open = false;
-				}
-			});
-		}
 	})();
 </script>
 
 <style>
-	header {
-		background: var(--surface);
-	}
-
-	summary::-webkit-details-marker {
-		display: none;
-	}
-
-	summary:hover,
-	.theme-toggle:hover {
-		background: var(--surface-hover);
-	}
-
-	.mobile-menu {
-		background: var(--surface);
-	}
-
-	.theme-toggle {
-		display: inline-flex;
+	header, nav, .tools {
+		display: flex;
 		align-items: center;
-		justify-content: center;
-		width: 4rem;
-		min-height: 4rem;
-		color: inherit;
-		cursor: pointer;
-		vertical-align: top;
-		font-size: 1.25rem;
 	}
 
-	.mobile-theme-toggle {
-		width: 100%;
+	header {
+		container-type: inline-size;
+		flex-wrap: wrap;
+		justify-content: center;
+		--spacing: clamp(0.85rem, 3.2vw, 1.8rem);
+		--hit-padding: calc(var(--spacing) * 0.4);
+		padding-block: clamp(1rem, 3vw, 2.25rem);
+		font-size: clamp(0.84rem, 1.6vw, 0.96rem);
+		color: var(--muted);
+	}
+
+	header :global(a), button {
+		box-sizing: content-box;
+		padding-inline: var(--hit-padding);
+		margin-inline: calc(-1 * var(--hit-padding));
+	}
+
+	.name {
+		margin-right: auto;
+		line-height: 2.75rem;
+		white-space: nowrap;
+	}
+
+	nav, .tools {
+		gap: var(--spacing);
+	}
+
+	.tools {
+		margin-left: var(--spacing);
+	}
+
+	.tools a, button {
+		display: grid;
+		place-items: center;
+		min-height: 2.75rem;
+		min-width: 1.75rem;
+	}
+
+	.tools a {
+		font-size: 0.9em;
+		letter-spacing: 0.035em;
+	}
+
+	button {
+		font-size: 1.12rem;
+		margin-right: calc(-0.3rem - var(--hit-padding));
+	}
+
+	button[aria-pressed="true"] {
+		transform: rotate(180deg);
+	}
+
+	@container (width < 18rem) {
+		.name {
+			width: 100%;
+			text-align: center;
+		}
+	}
+
+	@media print {
+		header {
+			display: none;
+		}
 	}
 </style>
