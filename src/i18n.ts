@@ -13,6 +13,7 @@ export const localeMeta: Record<Locale, { label: string; htmlLang: string }> = {
 export const ui = {
 	zh: {
 		home: "首页",
+		menu: "菜单",
 		articles: "文章",
 		about: "关于",
 		archiveTitle: "文章目录",
@@ -23,6 +24,7 @@ export const ui = {
 	},
 	en: {
 		home: "Home",
+		menu: "Menu",
 		articles: "Articles",
 		about: "About",
 		archiveTitle: "Articles",

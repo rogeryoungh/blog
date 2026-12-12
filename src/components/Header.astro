@@ -18,25 +18,49 @@ const switchUrl = alternateUrls?.find((item) => item.locale === other.htmlLang)?
 
 <header class="frame">
 	<a href={getLocalePath(locale)} class="name">{SITE_TITLE}</a>
-	<nav>
+	<button class="menu-toggle" type="button" aria-label={t.menu} aria-controls="navigation" aria-expanded="false">
+		<Icon name="list" />
+		<Icon name="x" />
+	</button>
+	<nav id="navigation">
 		<HeaderLink href={getLocalePath(locale)}>{t.home}</HeaderLink>
 		<HeaderLink href={getLocalePath(locale, 'post')}>{t.articles}</HeaderLink>
 		<HeaderLink href={getLocalePath(locale, 'about')}>{t.about}</HeaderLink>
+		<div class="tools">
+			{switchUrl && (
+				<a href={switchUrl} lang={other.htmlLang} hreflang={other.htmlLang} aria-label={other.label}>
+					{otherLocale === 'en' ? 'EN' : '中文'}
+				</a>
+			)}
+			<button class="theme-toggle" type="button" aria-label={t.toggleTheme}>
+				<Icon name="circle-half-fill" />
+			</button>
+		</div>
 	</nav>
-	<div class="tools">
-		{switchUrl && (
-			<a href={switchUrl} lang={other.htmlLang} hreflang={other.htmlLang} aria-label={other.label}>
-				{otherLocale === 'en' ? 'EN' : '中文'}
-			</a>
-		)}
-		<button class="theme-toggle" type="button" aria-label={t.toggleTheme}>
-			<Icon name="circle-half-fill" />
-		</button>
-	</div>
 </header>
 
 <script is:inline>
 	(() => {
+		const toggle = document.querySelector('.menu-toggle');
+		const menu = document.getElementById(toggle.getAttribute('aria-controls'));
+		const isOpen = () => toggle.getAttribute('aria-expanded') === 'true';
+		const closeOutside = (event) => {
+			if (isOpen() && !toggle.contains(event.target) && !menu.contains(event.target)) {
+				toggle.setAttribute('aria-expanded', 'false');
+			}
+		};
+		toggle.addEventListener('click', () => {
+			toggle.setAttribute('aria-expanded', String(!isOpen()));
+		});
+		document.addEventListener('click', closeOutside);
+		document.addEventListener('focusin', closeOutside);
+		document.addEventListener('keydown', (event) => {
+			if (event.key === 'Escape' && isOpen()) {
+				toggle.setAttribute('aria-expanded', 'false');
+				toggle.focus();
+			}
+		});
+
 		const button = document.querySelector('.theme-toggle');
 		const root = document.documentElement;
 		button.setAttribute('aria-pressed', String(root.classList.contains('dark')));
@@ -63,8 +87,7 @@ const switchUrl = alternateUrls?.find((item) => item.locale === other.htmlLang)?
 
 	header {
 		container-type: inline-size;
-		flex-wrap: wrap;
-		justify-content: center;
+		position: relative;
 		--spacing: clamp(0.85rem, 3.2vw, 1.8rem);
 		--hit-padding: calc(var(--spacing) * 0.4);
 		padding-block: clamp(1rem, 3vw, 2.25rem);
@@ -76,6 +99,12 @@ const switchUrl = alternateUrls?.find((item) => item.locale === other.htmlLang)?
 		box-sizing: content-box;
 		padding-inline: var(--hit-padding);
 		margin-inline: calc(-1 * var(--hit-padding));
+		transition: color 150ms;
+	}
+
+	header :global(a:not([aria-current]):is(:hover, :focus-visible, :active)),
+	button:is(:hover, :focus-visible, :active) {
+		color: color-mix(in srgb, var(--text), var(--link));
 	}
 
 	.name {
@@ -86,10 +115,6 @@ const switchUrl = alternateUrls?.find((item) => item.locale === other.htmlLang)?
 
 	nav, .tools {
 		gap: var(--spacing);
-	}
-
-	.tools {
-		margin-left: var(--spacing);
 	}
 
 	.tools a, button {
@@ -113,10 +138,38 @@ const switchUrl = alternateUrls?.find((item) => item.locale === other.htmlLang)?
 		transform: rotate(180deg);
 	}
 
+	.menu-toggle,
+	.menu-toggle[aria-expanded="false"] :global(svg:last-child),
+	.menu-toggle[aria-expanded="true"] :global(svg:first-child) {
+		display: none;
+	}
+
 	@container (width < 18rem) {
-		.name {
-			width: 100%;
-			text-align: center;
+		.menu-toggle {
+			display: grid;
+			font-size: 1.3rem;
+		}
+
+		.menu-toggle[aria-expanded="false"] + nav {
+			display: none;
+		}
+
+		nav {
+			position: absolute;
+			top: calc(100% - 0.75rem);
+			right: 0;
+			z-index: 1;
+			flex-direction: column;
+			align-items: stretch;
+			gap: 0;
+			padding: 0.5rem 1.25rem;
+			background: var(--bg);
+			border: 1px solid var(--border);
+		}
+
+		.tools {
+			justify-content: space-between;
+			border-top: 1px solid var(--border);
 		}
 	}
 

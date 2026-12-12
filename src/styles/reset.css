@@ -74,7 +74,7 @@ button {
 	cursor: pointer;
 }
 
-:is(a, button):not(.article a, [aria-current]):is(:hover, :focus-visible, :active) {
+:is(main, footer) :is(a, button):not(.article a, [aria-current]):is(:hover, :focus-visible, :active) {
 	background-color: var(--surface-hover);
 }
 
