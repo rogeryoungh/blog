@@ -58,9 +58,9 @@ const splitedPosts = splitByYear(posts);
 						<ul class="pl-0">
 							{
 								posts.map((post) => (
-									<li class="post-item flex justify-between px-2 sm:px-8 py-3 transition">
+									<li class="post-item flex items-baseline justify-between gap-4 px-2 sm:px-8 py-3 transition">
 										<a href={getLocalizedPostPath(locale, post)} class="no-underline">{post.data.title}</a>
-										<span class="post-muted text-nowrap"><FormattedDate date={post.data.pubDate} format='MM-DD' /></span>
+										<span class="post-muted text-nowrap tabular-nums"><FormattedDate date={post.data.pubDate} format='MM-DD' /></span>
 									</li>
 								))
 							}

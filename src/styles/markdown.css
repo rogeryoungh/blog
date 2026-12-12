@@ -1,7 +1,18 @@
+.article {
+  line-height: 1.75;
+}
+
+html[lang='en'] .article {
+  line-height: 1.65;
+}
+
 .article p {
   margin: 1.5rem 0;
-  text-align: justify;
   font-size: 1rem;
+}
+
+html[lang^='zh'] .article p {
+  text-align: justify;
 }
 
 .article a,
@@ -13,6 +24,7 @@
 
 .article a:hover {
   text-decoration-line: underline;
+  text-underline-offset: 0.2em;
 }
 
 .article h1,
@@ -20,6 +32,7 @@
 .article h3,
 .article h4 {
   font-weight: 700;
+  line-height: 1.4;
 }
 
 .article h1 {
@@ -167,6 +180,7 @@
   margin: 1rem 0;
   border: 2px solid var(--border);
   padding: 1rem;
+  line-height: 1.6;
 }
 
 .article pre.astro-code {

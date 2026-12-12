@@ -16,7 +16,7 @@ const { title, description, pubDate, locale, alternateUrls } = Astro.props;
 <MarkdownLayout title={title} description={description} locale={locale} alternateUrls={alternateUrls}>
 	<div class="text-center pt-10 pb-20">
 		<h1>{title}</h1>
-		<FormattedDate date={pubDate} format='YYYY 年 M 月 D 日' />
+		<FormattedDate date={pubDate} format={locale === 'zh' ? 'YYYY 年 M 月 D 日' : 'MMM D, YYYY'} class="text-sm text-[color:var(--muted)]" />
 	</div>
 	<slot />
 	<Comment locale={locale} />

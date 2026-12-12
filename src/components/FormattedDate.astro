@@ -4,6 +4,7 @@ import moment from 'moment';
 interface Props {
 	date: Date;
 	format?: string;
+	class?: string;
 }
 
 const { date, format = "YYYY-MM-DD", ...props } = Astro.props;

@@ -41,6 +41,22 @@ body {
 	background: var(--bg);
 	color: var(--text);
 }
+:focus-visible {
+	outline: 2px solid var(--link);
+	outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html {
+		scroll-behavior: auto;
+	}
+
+	*,
+	*::before,
+	*::after {
+		transition-duration: 0.01ms !important;
+	}
+}
 
 a {
 	color: inherit;

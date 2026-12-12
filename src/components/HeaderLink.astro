@@ -19,6 +19,7 @@ const isActive = hrefPath === currentPath || (
 
 <a
 	href={href}
+	aria-current={isActive ? 'page' : undefined}
 	class:list={[
 		"p-5 font-medium",
 		{ active: isActive },

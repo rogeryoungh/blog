@@ -7,7 +7,7 @@ import Icon from './Icon.astro';
 		<p class="flex items-center text-xs/normal justify-center">
 			<span>© {new Date().getFullYear()} Roger Young</span>
 			<Icon name="lightning" class="mx-1" />
-			<span>Powered by
+			<span>Powered by{' '}
 				<a href="https://astro.build/">Astro</a>
 			</span>
 		</p>
@@ -18,5 +18,9 @@ import Icon from './Icon.astro';
 	footer {
 		background: var(--surface-muted);
 		color: var(--muted);
+	}
+
+	footer a:hover {
+		color: var(--link);
 	}
 </style>

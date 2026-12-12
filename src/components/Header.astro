@@ -32,13 +32,13 @@ const switchUrl = Astro.props.alternateUrls?.find((item) => item.locale === loca
 					<HeaderLink href={getLocalePath(locale, 'post')}>{t.articles}</HeaderLink>
 					<HeaderLink href={getLocalePath(locale, 'about')}>{t.about}</HeaderLink>
 					{switchUrl && <HeaderLink href={switchUrl}>{localeMeta[otherLocale].label}</HeaderLink>}
-					<button class="theme-toggle" type="button" aria-label="Toggle dark mode">
+					<button class="theme-toggle" type="button" aria-label={t.toggleTheme}>
 						<Icon name="moon" class="dark:hidden" />
 						<Icon name="sun" class="hidden dark:inline" />
 					</button>
 				</ul>
 			</nav>
-			<details class="relative sm:hidden">
+			<details class="mobile-nav relative sm:hidden">
 				<summary class="p-4 text-2xl/normal justify-center inline-flex items-center cursor-pointer list-none" aria-label="Menu">
 					<Icon name="list" />
 				</summary>
@@ -48,7 +48,7 @@ const switchUrl = Astro.props.alternateUrls?.find((item) => item.locale === loca
 						<HeaderLink href={getLocalePath(locale, 'post')}>{t.articles}</HeaderLink>
 						<HeaderLink href={getLocalePath(locale, 'about')}>{t.about}</HeaderLink>
 						{switchUrl && <HeaderLink href={switchUrl}>{localeMeta[otherLocale].label}</HeaderLink>}
-						<button class="theme-toggle mobile-theme-toggle" type="button" aria-label="Toggle dark mode">
+						<button class="theme-toggle mobile-theme-toggle" type="button" aria-label={t.toggleTheme}>
 							<Icon name="moon" class="dark:hidden" />
 							<Icon name="sun" class="hidden dark:inline" />
 						</button>
@@ -96,6 +96,19 @@ const switchUrl = Astro.props.alternateUrls?.find((item) => item.locale === loca
 				setTheme(document.documentElement.classList.contains('dark') ? 'light' : 'dark');
 			});
 		});
+		const menu = document.querySelector('details.mobile-nav');
+		if (menu) {
+			document.addEventListener('click', (event) => {
+				if (!menu.contains(event.target)) {
+					menu.open = false;
+				}
+			});
+			document.addEventListener('keydown', (event) => {
+				if (event.key === 'Escape') {
+					menu.open = false;
+				}
+			});
+		}
 	})();
 </script>
 

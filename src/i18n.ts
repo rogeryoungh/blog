@@ -21,6 +21,7 @@ export const ui = {
 		myArticles: "文章目录",
 		aboutMe: "关于我",
 		noArticles: "暂无文章。",
+		toggleTheme: "切换深色模式",
 	},
 	en: {
 		home: "Home",
@@ -32,6 +33,7 @@ export const ui = {
 		myArticles: "My articles",
 		aboutMe: "About me",
 		noArticles: "No articles yet.",
+		toggleTheme: "Toggle dark mode",
 	},
 } as const;
 
