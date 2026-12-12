@@ -19,25 +19,29 @@ const switchUrl = alternateUrls?.find((item) => item.locale === other.htmlLang)?
 <header class="frame">
 	<a href={getLocalePath(locale)} class="name" aria-label={`${SITE_TITLE} · ${t.home}`}>
 		<img src={SITE_AVATAR} width="36" height="36" alt="" />
-		<span>{SITE_TITLE}</span>
+		{SITE_TITLE}
 	</a>
-	<button class="menu-toggle" type="button" aria-label={t.menu} aria-controls="navigation" aria-expanded="false">
-		<Icon name="list" />
-		<Icon name="x" />
-	</button>
-	<nav id="navigation">
-		<HeaderLink href={getLocalePath(locale)}>{t.home}</HeaderLink>
-		<HeaderLink href={getLocalePath(locale, 'post')}>{t.articles}</HeaderLink>
-		<HeaderLink href={getLocalePath(locale, 'about')}>{t.about}</HeaderLink>
-		<div class="tools">
-			{switchUrl && (
-				<a href={switchUrl} lang={other.htmlLang} hreflang={other.htmlLang} aria-label={other.label}>
-					{otherLocale === 'en' ? 'EN' : '中文'}
-				</a>
-			)}
-			<button class="theme-toggle" type="button" aria-label={t.toggleTheme}>
-				<Icon name="circle-half-fill" />
-			</button>
+	<nav>
+		<button class="menu-toggle" type="button" aria-label={t.menu} aria-controls="navigation" aria-expanded="false">
+			<Icon name="list" />
+			<Icon name="x" />
+		</button>
+		<div id="navigation" class="menu">
+			<div class="pages">
+				<HeaderLink href={getLocalePath(locale)}>{t.home}</HeaderLink>
+				<HeaderLink href={getLocalePath(locale, 'post')}>{t.articles}</HeaderLink>
+				<HeaderLink href={getLocalePath(locale, 'about')}>{t.about}</HeaderLink>
+			</div>
+			<div class="tools">
+				{switchUrl && (
+					<a href={switchUrl} lang={other.htmlLang} hreflang={other.htmlLang} aria-label={other.label}>
+						{otherLocale === 'en' ? 'EN' : '中文'}
+					</a>
+				)}
+				<button class="theme-toggle" type="button" aria-label={t.toggleTheme}>
+					<Icon name="circle-half-fill" />
+				</button>
+			</div>
 		</div>
 	</nav>
 </header>
@@ -88,7 +92,7 @@ const switchUrl = alternateUrls?.find((item) => item.locale === other.htmlLang)?
 </script>
 
 <style>
-	header, .name, nav, .tools {
+	header, .name, nav, .menu, .pages, .tools {
 		display: flex;
 		align-items: center;
 	}
@@ -119,6 +123,8 @@ const switchUrl = alternateUrls?.find((item) => item.locale === other.htmlLang)?
 		margin-right: auto;
 		gap: 0.625rem;
 		min-height: 2.75rem;
+		font-family: var(--code);
+		font-weight: 700;
 		white-space: nowrap;
 	}
 
@@ -137,7 +143,7 @@ const switchUrl = alternateUrls?.find((item) => item.locale === other.htmlLang)?
 		}
 	}
 
-	nav, .tools {
+	nav, .menu, .pages, .tools {
 		gap: var(--spacing);
 	}
 
@@ -169,22 +175,13 @@ const switchUrl = alternateUrls?.find((item) => item.locale === other.htmlLang)?
 	}
 
 	@container (width < 26.5rem) {
-		.name span, nav > :global(a:first-child) {
-			display: none;
-		}
-	}
-
-	@container (width < 16rem) {
 		.menu-toggle {
 			display: grid;
+			order: 1;
 			font-size: 1.3rem;
 		}
 
-		.menu-toggle[aria-expanded="false"] + nav {
-			display: none;
-		}
-
-		nav {
+		.menu, .pages {
 			position: absolute;
 			top: calc(100% - 0.75rem);
 			right: 0;
@@ -195,6 +192,31 @@ const switchUrl = alternateUrls?.find((item) => item.locale === other.htmlLang)?
 			padding: 0.5rem 1.25rem;
 			background: var(--bg);
 			border: 1px solid var(--border);
+		}
+	}
+
+	/* Keep the tools in the header until the entire menu needs to collapse. */
+	@container (16rem <= width < 26.5rem) {
+		.menu {
+			display: contents;
+		}
+
+		.menu-toggle[aria-expanded="false"] + .menu .pages {
+			display: none;
+		}
+
+		.theme-toggle {
+			margin-right: calc(-1 * var(--hit-padding));
+		}
+	}
+
+	@container (width < 16rem) {
+		.pages {
+			display: contents;
+		}
+
+		.menu-toggle[aria-expanded="false"] + .menu {
+			display: none;
 		}
 
 		.tools {
