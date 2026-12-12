@@ -80,17 +80,27 @@ const redirects = {
 	...postRedirects,
 };
 
+/** @satisfies {NonNullable<import('astro').AstroUserConfig['fonts']>[number]} */
+const notoSerif = {
+	name: 'Noto Serif SC',
+	cssVariable: '--font-noto-serif-sc',
+	provider: fontProviders.google(),
+	weights: ['200 900'],
+	styles: ['normal'],
+	subsets: ['latin', 'chinese-simplified'],
+};
+
 // https://astro.build/config
 export default defineConfig({
 	site: 'https://blog.rogery.dev/',
-	fonts: [{
-		name: 'Noto Serif SC',
-		cssVariable: '--font-noto-serif-sc',
-		provider: fontProviders.google(),
-		weights: ['200 900'],
-		styles: ['normal'],
-		subsets: ['latin', 'chinese-simplified'],
-	}],
+	fonts: [
+		notoSerif,
+		// chws can only position adjacent marks from the same font file.
+		{
+			...notoSerif,
+			options: { experimental: { glyphs: [...'。、，：；！？‘’“”（）《》〈〉「」『』【】〔〕〖〗〘〙〚〛［］｛｝'] } },
+		},
+	],
 	i18n: {
 		locales: ['zh', 'en'],
 		defaultLocale: 'zh',

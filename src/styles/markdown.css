@@ -124,17 +124,17 @@ html[lang='en'] .article {
 	width: 100%;
 }
 
+.article :is(code, pre, kbd, .katex) {
+	font-feature-settings: normal;
+	font-kerning: auto;
+}
+
 .article :is(code, pre, kbd) {
 	font-family: 'Maple Mono', var(--mono);
 }
 
 .article :not(pre) > code, .article kbd {
 	font-size: 0.87em;
-	padding: 0.13em 0.3em;
-}
-
-.article :not(pre, a) > code, .article kbd {
-	background: var(--surface);
 }
 
 .article table {
@@ -178,11 +178,9 @@ html[lang='en'] .article {
 }
 
 .article pre {
-	padding: 1.2rem;
 	font-size: 0.87rem;
 	line-height: 1.75;
 	tab-size: 4;
-	background: var(--surface);
 }
 
 .article pre.astro-code,
