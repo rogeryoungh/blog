@@ -27,6 +27,8 @@
 
 body {
 	font: 500 1rem/1.8 var(--serif);
+	font-feature-settings: inherit;
+	font-kerning: inherit;
 	color: var(--text);
 }
 

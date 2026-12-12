@@ -96,7 +96,7 @@ export default defineConfig({
 	site: 'https://blog.rogery.dev/',
 	fonts: [
 		notoSerif,
-		// chws can only position adjacent marks from the same font file.
+		// Keep adjacent punctuation in one font file for text-spacing-trim.
 		{
 			...notoSerif,
 			options: { experimental: { glyphs: [...'。、，：；！？‘’“”（）《》〈〉「」『』【】〔〕〖〗〘〙〚〛［］｛｝'] } },

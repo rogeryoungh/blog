@@ -7,14 +7,20 @@
 	--link: light-dark(#a80000, #ff8a8a);
 	--border: light-dark(#dcdcd9, #3d3e39);
 	--surface-hover: light-dark(#ededea, #30302e);
-	--serif: var(--font-noto-serif-sc), Noto Serif CJK SC, Source Han Serif CN, 思源宋体 CN, Noto Serif SC, Simsun, serif;
+	--serif: 'Noto Serif SC Quotes', var(--font-noto-serif-sc), Noto Serif CJK SC, Source Han Serif CN, 思源宋体 CN, Noto Serif SC, Simsun, serif;
 	--mono: 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
 	--code: 'Maple Mono', var(--mono);
+	text-spacing-trim: trim-start;
 }
 
 [lang]:lang(zh) {
 	font-synthesis-style: none;
-	font-feature-settings: 'chws';
+}
+
+@supports not (text-spacing-trim: trim-start) {
+	[lang]:lang(zh) {
+		font-feature-settings: 'chws';
+	}
 }
 
 [lang]:lang(en) {

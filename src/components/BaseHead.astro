@@ -1,6 +1,7 @@
 ---
 import { SITE_AVATAR, SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 import { Font } from 'astro:assets';
+import { quoteFace } from '../styles/quotes';
 
 interface Props {
 	title?: string;
@@ -47,6 +48,7 @@ const pageTitle = title
 
 <!-- Webfonts -->
 <Font cssVariable="--font-noto-serif-sc" />
+<style is:inline set:html={quoteFace} />
 
 <!-- Primary Meta Tags -->
 <title>{pageTitle}</title>
