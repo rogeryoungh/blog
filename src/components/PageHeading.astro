@@ -28,6 +28,10 @@ const { title, pubDate } = Astro.props;
 		text-wrap: balance;
 	}
 
+	header:has(> :global(time)) h1:lang(en) {
+		font-size: clamp(1.75rem, 7vw, 2rem);
+	}
+
 	header :global(time) {
 		display: block;
 		margin-top: 1.5rem;

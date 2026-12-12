@@ -35,6 +35,10 @@ html[lang='en'] .article {
 	text-wrap: balance;
 }
 
+.article h4 {
+	font-weight: 600;
+}
+
 .article :is(h1, h2, h3, h4) + p {
 	margin-top: 0;
 }

@@ -69,10 +69,11 @@ button {
 	outline-offset: 4px;
 }
 
-main h1 { font-size: 1.728rem; }
-main h2 { font-size: 1.44rem; }
-main h3 { font-size: 1.2rem; }
-main :is(h4, h5, h6) { font-size: 1rem; }
+main h1 { font-size: 2rem; }
+main h2 { font-size: 1.5rem; }
+main h3 { font-size: 1.25rem; }
+main h4 { font-size: 1.125rem; }
+main :is(h5, h6) { font-size: 1rem; }
 
 .page-heading {
 	font-weight: 700;
